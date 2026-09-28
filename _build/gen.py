@@ -626,31 +626,129 @@ GALLERY_ITEMS = [
   ('single', 'JANEDOE.jpg', 'Clean backyard pool serviced by Alabama Aquatics'),
   ('pair', 'emilysbefore.jpg', 'emilysafter.jpg',
      'Green pool before opening service', 'Clear pool after Green to Clean service'),
-  ('single', 'equipment.webp', 'Pool equipment pad with pump and filter'),
-  ('single', 'pool-steps-wooded-lot.jpg', 'Clear vinyl liner pool with built-in steps on a wooded lot'),
+  ('single', 'pool-freeform-brick-coping-hillside.jpg', 'Clear freeform pool with brick coping on a wooded hillside lot'),
+  ('single', 'pool-safety-cover-closing.jpg', 'Pool secured with a mesh safety cover for closing'),
   ('single', 'pool-sunny-lounge-deck.jpg', 'Clear backyard pool with a lounge deck on a sunny day'),
   ('single', 'pool-black-fence-backyard.jpg', 'Clear fenced-in backyard pool serviced by Alabama Aquatics'),
   ('single', 'pool-brick-patio-pavilion.jpg', 'Clear pool with a brick patio and poolside pavilion'),
-  ('single', 'pool-freeform-brick-coping-hillside.jpg', 'Clear freeform pool with brick coping on a wooded hillside lot'),
+  ('single', 'equipment.webp', 'Pool equipment pad with pump and filter'),
   ('single', 'pool-diving-board-slide.jpg', 'Clear backyard pool with a diving board and slide'),
   ('single', 'pool-equipment-pad-filter-pump.jpg', 'Pool equipment pad with sand filter, pump and chemical feeder'),
-  ('single', 'pool-safety-cover-closing.jpg', 'Pool secured with a mesh safety cover for closing'),
+  ('single', 'pool-steps-wooded-lot.jpg', 'Clear vinyl liner pool with built-in steps on a wooded lot'),
   ('single', 'pool-cover-brick-house.jpg', 'Pool covered for the season behind a brick home'),
 ]
+
+# photos whose thumbnail should keep the default center crop; every other pool
+# shot is cropped to its bottom edge so the water, not the sky, fills the card
+CENTER_CROP = {'emilysbefore.jpg', 'emilysafter.jpg', 'equipment.webp',
+               'pool-equipment-pad-filter-pump.jpg'}
+
+# per-photo vertical crop (0% = top, 100% = bottom) overriding crop-bottom
+CROP_Y = {
+  'JANEDOE.jpg': 80,
+  'pool-steps-wooded-lot.jpg': 65,
+  'pool-black-fence-backyard.jpg': 65,
+  'pool-brick-patio-pavilion.jpg': 75,
+  'pool-freeform-brick-coping-hillside.jpg': 80,
+  'pool-diving-board-slide.jpg': 60,
+  'pool-cover-brick-house.jpg': 85,
+}
+
+def gallery_img(img, alt):
+    crop = '' if img in CENTER_CROP else ' class="crop-bottom"'
+    if img in CROP_Y:
+        crop += f' style="object-position:center {CROP_Y[img]}%;"'
+    return (f'<img src="/images/{img}" alt="{alt}"{crop} loading="lazy" '
+            f'tabindex="0" role="button" aria-label="Enlarge photo: {alt}" '
+            f'onerror="this.style.display=\'none\'">')
 
 def gallery_card(item):
     if item[0] == 'single':
         _, img, alt = item
         return f"""    <figure class="gallery-card">
-      <img src="/images/{img}" alt="{alt}" loading="lazy" onerror="this.style.display='none'">
+      {gallery_img(img, alt)}
     </figure>"""
     _, img1, img2, alt1, alt2 = item
     return f"""    <figure class="gallery-card gallery-card-pair">
       <div class="gallery-pair-imgs">
-        <img src="/images/{img1}" alt="{alt1}" loading="lazy" onerror="this.style.display='none'">
-        <img src="/images/{img2}" alt="{alt2}" loading="lazy" onerror="this.style.display='none'">
+        {gallery_img(img1, alt1)}
+        {gallery_img(img2, alt2)}
       </div>
     </figure>"""
+
+LIGHTBOX = """<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo" hidden>
+  <button class="lb-close" type="button" aria-label="Close enlarged photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <figure class="lb-figure">
+    <img class="lb-img" src="" alt="">
+    <figcaption class="lb-nav">
+      <button class="lb-prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="lb-count" aria-live="polite"></span>
+      <button class="lb-next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </figcaption>
+  </figure>
+</div>
+<script>
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.gallery-grid img'));
+  var lb = document.getElementById('lightbox');
+  var big = lb.querySelector('.lb-img');
+  var count = lb.querySelector('.lb-count');
+  var cur = 0, opener = null, touchX = null;
+
+  function visible() { return imgs.filter(function (i) { return i.style.display !== 'none'; }); }
+  function show(n) {
+    var list = visible();
+    if (!list.length) return;
+    cur = (n + list.length) % list.length;
+    big.src = list[cur].currentSrc || list[cur].src;
+    big.alt = list[cur].alt;
+    count.textContent = (cur + 1) + '/' + list.length;
+  }
+  function open(img) {
+    opener = img;
+    lb.hidden = false;
+    document.documentElement.classList.add('lb-open');
+    show(visible().indexOf(img));
+    lb.querySelector('.lb-close').focus();
+  }
+  function close() {
+    lb.hidden = true;
+    document.documentElement.classList.remove('lb-open');
+    big.src = '';
+    if (opener) opener.focus();
+  }
+
+  imgs.forEach(function (img) {
+    img.addEventListener('click', function () { open(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+    });
+  });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  lb.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>"""
 
 def build_gallery_page():
     url = f"{BASE}/gallery/"
@@ -675,6 +773,7 @@ def build_gallery_page():
 </main>
 """
     doc += footer()
+    doc += LIGHTBOX
     doc += "\n</body>\n</html>\n"
     doc = add_asset_versions(doc)
     folder = os.path.join(OUT, 'gallery')
