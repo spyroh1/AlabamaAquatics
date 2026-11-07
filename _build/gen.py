@@ -93,7 +93,7 @@ FAVICON = (
  '<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">'
 )
 
-def head(title, desc, canonical, og_image='/images/logo-badge-512.png', extra=''):
+def head(title, desc, canonical, og_image='/images/logo-badge-512.png', extra='', robots='index, follow'):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -102,7 +102,7 @@ def head(title, desc, canonical, og_image='/images/logo-badge-512.png', extra=''
 <title>{title}</title>
 <meta name="description" content="{_h.escape(desc, quote=True)}">
 <link rel="canonical" href="{canonical}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{robots}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{_h.escape(title, quote=True)}">
 <meta property="og:description" content="{_h.escape(desc, quote=True)}">
@@ -159,7 +159,6 @@ def footer():
     return f"""<footer>
   <a class="footer-logo" href="/"><img src="/images/logo-nav.png" alt="Alabama Aquatics" width="102" height="44"></a>
   <p>&copy; 2026 Alabama Aquatics LLC &nbsp;&bull;&nbsp; Birmingham, Alabama &nbsp;&bull;&nbsp; {PHONE}</p>
-  <p class="footer-legal"><a href="/privacy.html">Privacy Policy</a> &nbsp;&bull;&nbsp; <a href="/terms.html">Terms of Use</a></p>
   <nav class="footer-nav" aria-label="Services">
       {links}
   </nav>
@@ -914,11 +913,13 @@ print('wrote index.html', len(home))
 # ----------------------------------------------------------------------------
 # legal pages (privacy.html, terms.html) — also used as the Privacy Policy and
 # End-User License Agreement URLs for the Intuit (QuickBooks) app registration.
+# HIDDEN ON PURPOSE (owner's choice): not linked anywhere on the site, not in the sitemap, and marked
+# noindex so search engines don't list them. Reachable only by typing the exact address.
 # ----------------------------------------------------------------------------
 LEGAL_UPDATED = 'November 7, 2026'
 
 def build_legal_page(fname, title, desc, eyebrow, body):
-    doc = head(f"{title} | Alabama Aquatics", desc, f"{BASE}/{fname}")
+    doc = head(f"{title} | Alabama Aquatics", desc, f"{BASE}/{fname}", robots='noindex, nofollow')
     doc += header()
     doc += f"""<main id="main">
   <header class="service-hero">
@@ -1005,7 +1006,7 @@ build_legal_page('terms.html', 'Terms of Use',
 # ----------------------------------------------------------------------------
 from datetime import date
 today = date.today().isoformat()
-urls = [f"{BASE}/"] + [f"{BASE}/{s}/" for s in ORDER] + [f"{BASE}/gallery/", f"{BASE}/privacy.html", f"{BASE}/terms.html"]
+urls = [f"{BASE}/"] + [f"{BASE}/{s}/" for s in ORDER] + [f"{BASE}/gallery/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     pr = '1.0' if u.endswith('/') and u.count('/') == 3 else '0.8'
