@@ -159,6 +159,7 @@ def footer():
     return f"""<footer>
   <a class="footer-logo" href="/"><img src="/images/logo-nav.png" alt="Alabama Aquatics" width="102" height="44"></a>
   <p>&copy; 2026 Alabama Aquatics LLC &nbsp;&bull;&nbsp; Birmingham, Alabama &nbsp;&bull;&nbsp; {PHONE}</p>
+  <p class="footer-legal"><a href="/privacy.html">Privacy Policy</a> &nbsp;&bull;&nbsp; <a href="/terms.html">Terms of Use</a></p>
   <nav class="footer-nav" aria-label="Services">
       {links}
   </nav>
@@ -909,12 +910,102 @@ home = add_asset_versions(home)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home)
 print('wrote index.html', len(home))
 
+
+# ----------------------------------------------------------------------------
+# legal pages (privacy.html, terms.html) — also used as the Privacy Policy and
+# End-User License Agreement URLs for the Intuit (QuickBooks) app registration.
+# ----------------------------------------------------------------------------
+LEGAL_UPDATED = 'November 7, 2026'
+
+def build_legal_page(fname, title, desc, eyebrow, body):
+    doc = head(f"{title} | Alabama Aquatics", desc, f"{BASE}/{fname}")
+    doc += header()
+    doc += f"""<main id="main">
+  <header class="service-hero">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p class="lede">Last updated {LEGAL_UPDATED}</p>
+  </header>
+  <article class="legal-body">
+{body}
+  </article>
+</main>
+"""
+    doc += footer() + "\n</body>\n</html>\n"
+    open(os.path.join(OUT, fname), 'w', encoding='utf-8').write(add_asset_versions(doc))
+    print('wrote', fname, len(doc))
+
+build_legal_page('privacy.html', 'Privacy Policy',
+  'How Alabama Aquatics LLC collects, uses and protects customer information.', 'Legal', f"""
+    <p>Alabama Aquatics LLC (&ldquo;Alabama Aquatics,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) provides pool service in the Birmingham, Alabama area. This policy explains what information we collect and how we use it, through this website and through the tools we use to run our business, including our internal billing software.</p>
+
+    <h2>Information we collect</h2>
+    <ul>
+      <li><strong>Contact and service details</strong> you give us when you request a quote, call, text or email us: name, phone number, email address, service address, and details about your pool.</li>
+      <li><strong>Billing information</strong> for customers: service visits, charges and invoice history. Card and bank payments are handled by our payment processor, Stripe. We do not see or store your full card or bank account numbers.</li>
+      <li><strong>Basic website data</strong> such as pages visited, collected by our hosting provider to keep the site running.</li>
+    </ul>
+
+    <h2>How we use it</h2>
+    <ul>
+      <li>To schedule and perform pool service and respond to your requests.</li>
+      <li>To prepare and send invoices and receipts, and to keep our business records.</li>
+      <li>To keep our accounting accurate. Our internal billing software reads summary financial reports from our own QuickBooks Online company. It does not share your information with Intuit beyond what is already in our accounting records.</li>
+    </ul>
+
+    <h2>What we don&apos;t do</h2>
+    <ul>
+      <li>We never sell or rent your personal information.</li>
+      <li>We don&apos;t send you marketing from third parties.</li>
+      <li>We don&apos;t charge your card automatically. Every invoice is reviewed by us before it is sent.</li>
+    </ul>
+
+    <h2>Who we share it with</h2>
+    <p>Only with the service providers we need to run the business: Stripe (payments and invoices), Intuit QuickBooks (accounting), and our website host (Netlify), each under its own privacy terms. We may also disclose information if required by law.</p>
+
+    <h2>How we protect it</h2>
+    <p>Customer records are kept on systems we control and access is limited to Alabama Aquatics staff. Payment details are handled by Stripe and never stored by us.</p>
+
+    <h2>Your choices</h2>
+    <p>You can ask us to see, correct or delete the information we hold about you, other than records we must keep for tax and accounting. Contact us at <a href="mailto:{EMAIL}">{EMAIL}</a> or <a href="tel:{TEL}">{PHONE}</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy we&apos;ll update the date at the top of this page.</p>
+""")
+
+build_legal_page('terms.html', 'Terms of Use', 
+  'Terms of use for the Alabama Aquatics website and the Alabama Aquatics billing software.', 'Legal', f"""
+    <p>These terms cover the Alabama Aquatics LLC website and the Alabama Aquatics billing software (the &ldquo;Billing App&rdquo;). By using either, you agree to these terms.</p>
+
+    <h2>The Billing App</h2>
+    <ul>
+      <li>The Billing App is internal software built and used only by Alabama Aquatics LLC to manage our own customers&apos; service records and invoices. It is not offered, sold or licensed to anyone else.</li>
+      <li>Where the Billing App connects to QuickBooks Online, it connects only to Alabama Aquatics&apos; own company and only <strong>reads</strong> reports and balances. It does not create, change or delete anything in QuickBooks.</li>
+      <li>Alabama Aquatics may change or discontinue the Billing App at any time.</li>
+    </ul>
+
+    <h2>Invoices and payments</h2>
+    <p>Invoices are reviewed by us and sent by email through Stripe. Payment terms are shown on each invoice. Payments are processed by Stripe under Stripe&apos;s own terms.</p>
+
+    <h2>This website</h2>
+    <p>Information on this site, including service descriptions and prices, is provided for general information and may change. Quotes are confirmed when we speak with you. Photos and content on this site belong to Alabama Aquatics LLC and may not be copied without permission.</p>
+
+    <h2>No warranty and limitation of liability</h2>
+    <p>The website and the Billing App are provided &ldquo;as is.&rdquo; To the extent allowed by law, Alabama Aquatics LLC is not liable for indirect or consequential damages arising from their use. Nothing here limits any rights you have under Alabama law for pool services we perform.</p>
+
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of the State of Alabama.</p>
+
+    <h2>Contact</h2>
+    <p>Questions? <a href="mailto:{EMAIL}">{EMAIL}</a> or <a href="tel:{TEL}">{PHONE}</a>.</p>
+""")
+
 # ----------------------------------------------------------------------------
 # sitemap.xml, robots.txt, _redirects
 # ----------------------------------------------------------------------------
 from datetime import date
 today = date.today().isoformat()
-urls = [f"{BASE}/"] + [f"{BASE}/{s}/" for s in ORDER] + [f"{BASE}/gallery/"]
+urls = [f"{BASE}/"] + [f"{BASE}/{s}/" for s in ORDER] + [f"{BASE}/gallery/", f"{BASE}/privacy.html", f"{BASE}/terms.html"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     pr = '1.0' if u.endswith('/') and u.count('/') == 3 else '0.8'

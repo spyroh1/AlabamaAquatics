@@ -503,3 +503,11 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .service-content .photo-pair { grid-template-columns: 1fr; }
   .service-content .photo-pair img { height: 200px; }
 }
+
+/* ── Legal pages (privacy / terms) ── */
+.legal-body { max-width: 760px; margin: 0 auto; padding: 8px 20px 64px; line-height: 1.7; }
+.legal-body h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; color: var(--navy, #0a2240); }
+.legal-body ul { padding-left: 1.2rem; }
+.legal-body li { margin: 0.4rem 0; }
+.footer-legal { font-size: 0.85rem; }
+.footer-legal a { color: inherit; }
