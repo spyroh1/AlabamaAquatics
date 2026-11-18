@@ -347,7 +347,7 @@ S['liner-installation'] = dict(
   h1="A New Liner Makes an Old Pool Look Brand New",
   lede="When your vinyl liner is faded, wrinkled, leaking, or just worn out, Alabama Aquatics handles the full replacement &mdash; measured, ordered, and installed start to finish.",
   body="""      <img src="/images/poollinerinstall.jpg" alt="Technician installing a new vinyl pool liner" class="photo" loading="lazy" onerror="this.style.display='none'">
-      <p>A vinyl liner is what holds your water and gives your pool its finished look. Most liners last somewhere between 7 and 12 years before the vinyl gets brittle, stained, stretched, or starts leaking at the seams. Once it reaches that point, patching is only a short-term fix &mdash; a full replacement is the right call, and it makes a tired old pool look completely new.</p>
+      <p>A vinyl liner is what holds your water and gives your pool its finished look. Most liners last somewhere between 5 and 12 years before the vinyl gets brittle, stained, stretched, or starts leaking at the seams. Once it reaches that point, patching is only a short-term fix &mdash; a full replacement is the right call, and it makes a tired old pool look completely new.</p>
       <h2>Signs It&apos;s Time for a New Liner</h2>
       <ul>
         <li><strong>Fading and staining</strong> &mdash; the pattern has washed out or the liner has turned chalky and rough to the touch</li>
@@ -415,7 +415,7 @@ S['filter-maintenance'] = dict(
       <p><strong>Spa customers receive complimentary cartridge filter cleanings every 2 weeks</strong> as part of their service. <a class="inline-link" href="/spa-service">Learn more about our Spa Service.</a></p>
       <h2>Sand Filter Changes</h2>
       <img src="/images/sand-filter-poolside.jpg" alt="Sand filter installed poolside" class="photo" loading="lazy" onerror="this.style.display='none'">
-      <p>Sand filters are incredibly durable and low maintenance &mdash; but the sand inside doesn't last forever. Over time the sand becomes coated and worn down, losing its ability to trap debris and properly filter your water. Most sand filters need a full sand change every 3 to 5 years.</p>
+      <p>Sand filters are incredibly durable and low maintenance &mdash; but the sand inside doesn't last forever. Over time the sand becomes coated and worn down, losing its ability to trap debris and properly filter your water. Most sand filters need a full sand change every 4 to 7 years.</p>
       <p>Alabama Aquatics handles the complete sand change process from start to finish &mdash; draining, removing the old sand, replacing it with fresh filter media, and getting your system back up and running properly.</p>
       <h2>Filter Installs and Upgrades</h2>
       <p>Looking to upgrade your filtration system to something higher performance? Alabama Aquatics installs filters from all major brands and will help you find the right system for your pool size, usage, and budget. Whether you're replacing an aging unit or upgrading for the first time, we'll handle the full installation and make sure everything is running correctly before we leave.</p>""",
@@ -636,12 +636,17 @@ GALLERY_ITEMS = [
   ('single', 'pool-equipment-pad-filter-pump.jpg', 'Pool equipment pad with sand filter, pump and chemical feeder'),
   ('single', 'pool-steps-wooded-lot.jpg', 'Clear vinyl liner pool with built-in steps on a wooded lot'),
   ('single', 'pool-cover-brick-house.jpg', 'Pool covered for the season behind a brick home'),
+  ('single', 'pool-brick-deck-wooded-backyard.jpg', 'Sparkling clear pool with a brick deck in a wooded backyard'),
+  ('single', 'pool-safety-cover-lakefront.jpg', 'Lakefront pool secured with a mesh safety cover'),
+  ('single', 'pool-wood-fence-diving-board.jpg', 'Clear rectangular pool with a diving board and privacy fence'),
+  ('single', 'pool-screened-porch-blue-sky.jpg', 'Clear pool beside a screened porch on a sunny day'),
+  ('single', 'pool-mesh-safety-cover-sunset.jpg', 'Pool closed for winter under a mesh safety cover at sunset'),
 ]
 
 # photos whose thumbnail should keep the default center crop; every other pool
 # shot is cropped to its bottom edge so the water, not the sky, fills the card
 CENTER_CROP = {'emilysbefore.jpg', 'emilysafter.jpg', 'equipment.webp',
-               'pool-equipment-pad-filter-pump.jpg'}
+               'pool-equipment-pad-filter-pump.jpg', 'pool-safety-cover-lakefront.jpg'}
 
 # per-photo vertical crop (0% = top, 100% = bottom) overriding crop-bottom
 CROP_Y = {
@@ -652,6 +657,10 @@ CROP_Y = {
   'pool-freeform-brick-coping-hillside.jpg': 80,
   'pool-diving-board-slide.jpg': 60,
   'pool-cover-brick-house.jpg': 85,
+  'pool-brick-deck-wooded-backyard.jpg': 75,
+  'pool-wood-fence-diving-board.jpg': 70,
+  'pool-screened-porch-blue-sky.jpg': 75,
+  'pool-mesh-safety-cover-sunset.jpg': 60,
 }
 
 def gallery_img(img, alt):
