@@ -70,7 +70,7 @@ CARD = {
  'filter-maintenance':('Filter Maintenance','Cartridge cleanings, sand changes, and full filter installs.'),
  'equipment-repair':('Equipment Repair &amp; Sales','Pumps, filters, heaters, salt cells &amp; full installs. All major brands.'),
  'pressure-washing':('Pressure Washing','Pool decks, driveways, sidewalks, brick, pavers and home exteriors.'),
- 'pool-closings':('Pool Closings','Close it right. Dewinterize equipment, final clean, and cover installation.'),
+ 'pool-closings':('Pool Closings &amp; Custom Covers','Close it right. Final clean, winterizing, and custom-measured covers for any inground pool.'),
  'leak-detection':('Leak Detection','We find where your pool is losing water &mdash; and fix it, no draining.'),
 }
 
@@ -78,7 +78,7 @@ NAVLABEL = {
  'pool-cleaning':'Pool Cleaning','pool-openings':'Pool Openings','chemical-balancing':'Chemical Balancing',
  'liner-installation':'Liner Installation','spa-service':'Spa Service','filter-maintenance':'Filter Maintenance',
  'equipment-repair':'Equipment Repair & Sales','pressure-washing':'Pressure Washing',
- 'pool-closings':'Pool Closings','leak-detection':'Leak Detection',
+ 'pool-closings':'Pool Closings & Custom Covers','leak-detection':'Leak Detection',
 }
 
 # ----------------------------------------------------------------------------
@@ -482,9 +482,9 @@ S['pressure-washing'] = dict(
 )
 
 S['pool-closings'] = dict(
-  title="Pool Closing & Winterization Service in Birmingham, AL | Alabama Aquatics",
-  desc="End-of-season pool closings in Greater Birmingham. Final clean, line blow-out, equipment winterizing and cover installation. Covers supplied if you need one.",
-  eyebrow="End of Season &bull; Equipment Dewinterize &bull; Cover Installation",
+  title="Pool Closings & Custom Pool Covers in Birmingham, AL | Alabama Aquatics",
+  desc="End-of-season pool closings and custom pool covers in Greater Birmingham. Final clean, line blow-out, equipment winterizing, and custom-measured covers for any inground pool, including free-form shapes.",
+  eyebrow="End of Season &bull; Equipment Dewinterize &bull; Custom Covers",
   h1="Close It Right. Open It Easy.",
   lede="A proper pool closing protects your investment, preserves your equipment, and sets you up for a smooth, affordable opening when warm weather returns.",
   body="""      <img src="/images/poolcover.jpg" alt="Pool covered for winter" class="photo" style="object-position:center 60%;" loading="lazy" onerror="this.style.display='none'">
@@ -492,6 +492,8 @@ S['pool-closings'] = dict(
       <h2>What Our Pool Closing Includes</h2>
       <p>Every Alabama Aquatics pool closing starts with a final thorough cleaning of your pool before we put it to bed for the season. From there we blow out the lines, winterize your equipment, and secure your cover to protect everything through the colder months.</p>
       <p>Don't have a cover? No problem &mdash; Alabama Aquatics can supply one for you.</p>
+      <h2>Custom Pool Covers</h2>
+      <p>Alabama Aquatics is more than happy to custom measure and order a cover in any quality or color for any inground pool &mdash; including free-form pools of all shapes and sizes. We take the measurements on-site, help you choose the cover that fits your pool and your budget, and install it when it arrives.</p>
       <h2>Our Recommendation</h2>
       <p>We strongly recommend all of our customers cover their pools and keep their equipment running through the winter. Doing so prevents major chemical buildup, algae growth, and debris accumulation that leads to expensive, time-consuming openings come spring. That said, we always respect our customers' decisions &mdash; if you prefer to dewinterize your equipment rather than keep it running, we will handle that as well.</p>""",
   form=build_form('pool-closings',
